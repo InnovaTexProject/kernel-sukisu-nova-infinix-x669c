@@ -19,11 +19,11 @@
 ### 📥 Unduhan (tab Releases)
 | File | Fungsi |
 |---|---|
-| `AnyKernel3-X669C-4.19.325-KSUN-b117.zip` | **Flash utama**: installer AK3 via OrangeFox/TWRP (banner + device check + slot A/B aman) |
-| `boot_X669C_4.19.325_b117.img` | Boot image untuk fastboot flash ke slot aktif |
-| `boot_X669C_SukiSU_b117_OrangeFox.img` | Kombinasi: kernel ini (sudah termasuk KPM/kpimg) + ramdisk OrangeFox R12.0 |
-| `boot_X669C_SukiSU_b117_TWRP.img` | Kombinasi: kernel ini (sudah termasuk KPM/kpimg) + ramdisk TWRP 12.1 |
-| `x669c-4.19.325.config` | Config kernel persis build ini |
+| `AnyKernel3-X669C-SukiSU-Nova.zip` | **Flash utama**: installer AK3 via OrangeFox/TWRP (banner + device check + slot A/B aman) |
+| `boot-X669C-SukiSU-Nova.img` | Boot image untuk fastboot flash ke slot aktif |
+| `boot-X669C-SukiSU-Nova-OrangeFox.img` | Kombinasi: kernel ini (sudah termasuk KPM/kpimg) + ramdisk OrangeFox R12.0 |
+| `boot-X669C-SukiSU-Nova-TWRP.img` | Kombinasi: kernel ini (sudah termasuk KPM/kpimg) + ramdisk TWRP 12.1 |
+| `X669C-SukiSU-Nova.config` | Config kernel persis build ini |
 
 ### 📱 Manager yang cocok
 Kernel ini butuh **SukiSU-Nova Manager v3.0.0** yang cocok persis dengan drivernya:
@@ -49,7 +49,7 @@ Manager KernelSU lama/KSUNext tidak kompatibel dengan protokol supercall v3.
 1. Download ZIP AK3 dari tab Releases, taruh di HP.
 2. Boot ke OrangeFox/TWRP, install ZIP tersebut. Installer akan mencetak slot aktif dan menolak bila target partisi tidak cocok.
 3. Reboot System, lalu buka SukiSU-Nova Manager — status harus **Working**, dan KPM harus terbaca **Supported** di halaman Extension features.
-Alternatif: `fastboot flash boot_a boot_X669C_4.19.325_b117.img` (sesuaikan slot aktif `_a`/`_b`).
+Alternatif: `fastboot flash boot_a boot-X669C-SukiSU-Nova.img` (sesuaikan slot aktif `_a`/`_b`).
 
 ### 🐞 Lapor bug
 Buka **Issues** di repo ini. Sertakan: fingerprint firmware, versi Manager, langkah reproduksi, dan bugreport dari Manager bila bisa.
@@ -75,11 +75,11 @@ Buka **Issues** di repo ini. Sertakan: fingerprint firmware, versi Manager, lang
 ### 📥 Downloads (Releases tab)
 | File | Purpose |
 |---|---|
-| `AnyKernel3-X669C-4.19.325-KSUN-b117.zip` | **Main flash**: AK3 installer via OrangeFox/TWRP (banner + device check + safe A/B slot handling) |
-| `boot_X669C_4.19.325_b117.img` | Boot image for fastboot flashing to the active slot |
-| `boot_X669C_SukiSU_b117_OrangeFox.img` | Combo: this kernel (KPM/kpimg included) + OrangeFox R12.0 ramdisk |
-| `boot_X669C_SukiSU_b117_TWRP.img` | Combo: this kernel (KPM/kpimg included) + TWRP 12.1 ramdisk |
-| `x669c-4.19.325.config` | Exact kernel config of this build |
+| `AnyKernel3-X669C-SukiSU-Nova.zip` | **Main flash**: AK3 installer via OrangeFox/TWRP (banner + device check + safe A/B slot handling) |
+| `boot-X669C-SukiSU-Nova.img` | Boot image for fastboot flashing to the active slot |
+| `boot-X669C-SukiSU-Nova-OrangeFox.img` | Combo: this kernel (KPM/kpimg included) + OrangeFox R12.0 ramdisk |
+| `boot-X669C-SukiSU-Nova-TWRP.img` | Combo: this kernel (KPM/kpimg included) + TWRP 12.1 ramdisk |
+| `X669C-SukiSU-Nova.config` | Exact kernel config of this build |
 
 ### 📱 Matching Manager
 This kernel needs the exact matching **SukiSU-Nova Manager v3.0.0**:
@@ -105,13 +105,16 @@ Legacy KernelSU/KSUNext managers are not compatible with the v3 supercall protoc
 1. Download the AK3 ZIP from the Releases tab and put it on the phone.
 2. Boot into OrangeFox/TWRP and install the ZIP. The installer prints the active slot and refuses mismatched targets.
 3. Reboot to System, then open SukiSU-Nova Manager — status must show **Working**, and KPM must read **Supported** on the Extension features page.
-Alternative: `fastboot flash boot_a boot_X669C_4.19.325_b117.img` (adjust to your active slot `_a`/`_b`).
+Alternative: `fastboot flash boot_a boot-X669C-SukiSU-Nova.img` (adjust to your active slot `_a`/`_b`).
 
 ### 📚 Sources
 - Kernel base: `anoraktrend/android_kernel_tcl_boratf` donor, branch `lineage-24.0`
 - Root driver: [SukiSU-Nova v3.0.0](https://github.com/SukiSU-Nova/SukiSU-Nova) (syscall-table hook mode)
 - KPM/kpimg: [ShirkNeko/SukiSU_KernelPatch_patch](https://github.com/ShirkNeko/SukiSU_KernelPatch_patch) fork commit `1c5b6089`
 - All X669C hardware patches + build system: repo `InnovaTexProject/kernel-x669c-4.19` branch `b86-sukisu`
+
+### 📝 Changelog
+- **v4.19.325-b117**: porting penuh SukiSU-Nova v3.0.0 ke 4.19.325; syscall-table hook + `KALLSYMS_ALL`; KPM aktif via kpimg tertanam (`patched=true`); SELinux in-place <5.11; terverifikasi Manager Working + `su` jalan.
 
 ---
 
